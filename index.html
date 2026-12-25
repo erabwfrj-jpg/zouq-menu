@@ -182,7 +182,7 @@ const DEFAULTS={
     name:'مطعم الذوق',
     tagline:'نكهات تُطهى على مهل، وتُقدَّم بشغف.',
     hours:'',
-    wa:'',
+    wa:'201503300280',
     currency:'ج.م',
     deliveryFee:25,
     adminPin:'',
@@ -228,6 +228,7 @@ const idb=async(mode,fn)=>{const t=(await db).transaction('media',mode),r=fn(t.o
 
 function mergeDefaults(data){
   data.settings={...clone(DEFAULTS.settings),...(data.settings||{})};
+  if(!String(data.settings.wa||'').trim())data.settings.wa=DEFAULTS.settings.wa;
   data.cats=Array.isArray(data.cats)?data.cats:clone(DEFAULTS.cats);
   data.products=(Array.isArray(data.products)?data.products:clone(DEFAULTS.products)).map(p=>({
     available:true,choice:[''],sizes:[],extras:[],...p
@@ -441,7 +442,7 @@ function showCart(){
         <div class="row" id="delRow" ${del>0?'':'hidden'}><span>رسوم التوصيل</span><span id="delVal">${money(del)}</span></div>
         <div class="row tot"><b>الإجمالي النهائي</b><span class="price" id="totVal">${money(total())}</span></div>
       </div>
-      ${n?`<div class="acts"><a class="btn" id="wa" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a><button class="ghost" id="copy">نسخ نص الطلب</button><button class="ghost danger" id="clearCart">تفريغ السلة</button></div><p class="hint">سيفتح واتساب والرسالة جاهزة، ثم اضغط إرسال.</p>`
+      ${n?`<div class="acts"><a class="btn" id="wa" target="_blank" rel="noopener">✓ تأكيد وإرسال الطلب عبر واتساب</a><button class="ghost" id="copy">نسخ نص الطلب</button><button class="ghost danger" id="clearCart">تفريغ السلة</button></div><p class="hint">سيفتح واتساب والرسالة جاهزة، ثم اضغط إرسال.</p>`
       :`<div class="acts"><button class="ghost" id="copy">نسخ نص الطلب</button><button class="ghost danger" id="clearCart">تفريغ السلة</button></div><p class="msg">لم يُضبط رقم واتساب المطعم بعد (من لوحة التحكم).</p>`}
       <pre id="order"></pre>
     `:''}
